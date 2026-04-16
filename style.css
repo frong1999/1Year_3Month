@@ -1,0 +1,408 @@
+/* style.css */
+:root {
+    --primary: #ff7eb9;
+    --secondary: #ff65a3;
+    --accent: #7afcff;
+    --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+    --glass: rgba(255, 255, 255, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', 'Kanit', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: var(--bg-gradient);
+    height: 100vh;
+    width: 100vw;
+}
+
+/* 3D Background */
+.background-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    perspective: 1500px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+}
+
+.floating-heart {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+    animation: float 15s infinite linear;
+    opacity: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translate3d(0, 105vh, -100px) rotateX(0deg) rotateY(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate3d(0, -15vh, 200px) rotateX(360deg) rotateY(180deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .background-3d {
+        perspective: 800px; /* ลดความลึกลงในมือถือเพื่อไม่ให้ดูบิดเบี้ยว */
+    }
+}
+
+/* Page Transitions */
+.page {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    transition: all 0.5s ease;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Glass Card */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: none;
+    width: 100%;
+    background: white;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 15px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 126, 185, 0.4);
+}
+
+/* Hero Section & Stickers */
+.hero-content {
+    z-index: 10;
+    text-align: center;
+}
+
+.title-animate {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: dimgray;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+}
+
+.sticker-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 2.5rem;
+    user-select: none;
+    cursor: default;
+    animation: sticker-pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+               bounce 3s infinite ease-in-out;
+    opacity: 0;
+    filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+    z-index: 5;
+}
+
+.sticker:hover {
+    transform: scale(1.5) rotate(15deg) !important;
+    filter: drop-shadow(5px 5px 10px rgba(255,101,163,0.3));
+    z-index: 30;
+}
+
+@keyframes sticker-pop {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(5deg); }
+    50% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+/* Polaroid Gallery */
+.polaroid-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto 40px auto;
+    max-height: 55vh; /* จำกัดความสูงเพื่อให้เห็นปุ่ม Next */
+    overflow-y: auto;
+    padding: 20px;
+    scrollbar-width: none; /* ซ่อน scrollbar สำหรับ Firefox */
+}
+
+.polaroid-gallery::-webkit-scrollbar {
+    display: none; /* ซ่อน scrollbar สำหรับ Chrome/Safari */
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+    transition: transform 0.3s, z-index 0.3s;
+    cursor: pointer;
+    width: 140px;
+    flex-shrink: 0;
+}
+
+.polaroid:hover {
+    transform: scale(1.15) rotate(0deg) !important;
+    z-index: 100 !important;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.polaroid img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.next-btn {
+    background: linear-gradient(to right, #ff7eb9, #ff65a3);
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(255, 101, 163, 0.3);
+    margin-top: 10px;
+    animation: pulse 2s infinite;
+    z-index: 20;
+}
+
+/* Gift Animation */
+.gift-container {
+    position: relative;
+    perspective: 1000px;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.gift-box {
+    width: 160px;
+    height: 140px;
+    background: #ff85b2;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    cursor: pointer;
+    border-radius: 0 0 10px 10px;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1), 
+                0 15px 30px rgba(255, 101, 163, 0.3);
+    animation: gift-wobble 3s infinite ease-in-out;
+    transform-style: preserve-3d;
+    transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes gift-wobble {
+    0%, 80%, 100% { transform: scale(1) rotate(0deg); }
+    85% { transform: scale(1.05) rotate(5deg); }
+    90% { transform: scale(1.05) rotate(-5deg); }
+    95% { transform: scale(1.05) rotate(3deg); }
+}
+
+/* Internal Ribbon */
+.gift-box::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 100%;
+    background: #ff126a;
+    z-index: 1;
+}
+
+.gift-lid {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    width: 180px;
+    height: 40px;
+    background: #ffb1ce;
+    z-index: 10;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.8s cubic-bezier(0.5, -0.5, 0.1, 1.5);
+}
+
+/* Lid Ribbon */
+.gift-lid::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 100%;
+    background: #ff126a;
+}
+
+/* The Bow on Top */
+.gift-bow {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 30px;
+    z-index: 11;
+}
+
+.gift-bow::before, .gift-bow::after {
+    content: '🎀';
+    font-size: 3.5rem;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { filter: drop-shadow(0 0 5px #fff); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 15px #ff7eb9); transform: scale(1.1); }
+}
+
+.gift-box.open {
+    transform: translateY(100px) scale(0);
+    opacity: 0;
+}
+
+.gift-box.open .gift-lid {
+    transform: translateY(-200px) rotate(-20deg);
+    opacity: 0;
+}
+
+/* Letter */
+.letter-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 320px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+}
+
+.letter-container.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.letter-content h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--secondary);
+}
+
+.letter-content p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.error-msg {
+    color: #f44336;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    height: 1em;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .title-animate {
+        font-size: 2.5rem;
+    }
+
+    .photobooth-container {
+        max-width: 200px;
+    }
+}

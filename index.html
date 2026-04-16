@@ -1,0 +1,75 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Kanit:wght@300;500&family=Outfit:wght@300;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Container for 3D Effects -->
+    <div class="background-3d" id="bg3d"></div>
+
+    <!-- Page 1: Login -->
+    <section id="login-page" class="page active">
+        <div class="glass-card">
+            <h1>ยินดีต้อนรับพี่เนยคนจ๋วยย ❤️</h1>
+            <p>กรุณาใส่รหัสผ่านเพื่อเข้าสู่หัวใจของผม<br>
+                <span style="font-size: 0.85rem; color: #ff65a3; font-style: italic;">(คำใบ้:
+                    รหัสคือรหัสเข้าโทรสับเค้า)</span>
+            </p>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="รหัสผ่านของคุณ...">
+                <button onclick="checkPassword()">ยืนยัน</button>
+            </div>
+            <p id="error-msg" class="error-msg"></p>
+        </div>
+    </section>
+
+    <!-- Page 2: Hero & Photo Booth -->
+    <section id="hero-page" class="page">
+        <div class="sticker-container" id="sticker-container"></div>
+        <div class="hero-content">
+            <h2 class="title-animate">1 year 3 month with nong noei</h2>
+
+            <div class="polaroid-gallery" id="polaroid-gallery">
+                <!-- รูปโพลารอยด์จะถูกสร้างจากไฟล์ JS ครับ -->
+            </div>
+
+            <button class="next-btn" onclick="goToGift()">Next ✨</button>
+        </div>
+    </section>
+
+    <!-- Page 3: Gift & Letter -->
+    <section id="gift-page" class="page">
+        <div class="gift-container">
+            <div class="gift-box" id="gift-box" onclick="openGift()">
+                <div class="gift-lid">
+                    <div class="gift-bow"></div>
+                </div>
+            </div>
+
+            <div class="letter-container" id="letter">
+                <div class="letter-content">
+                    <h3>ถึง คนเก่งของเค้า 💌</h3>
+                    <p>สุขสันต์วันครบรอบ 1 ปี 3 เดือนนะคะ
+                        ขอบคุณที่เป็นความสุขให้เค้ามาตลอดอยากอยู่กับหนูแบบนี้ทุกวันเลยไปตลอดคนแก่เลยนะคะรักหนูมากๆไม่เคยรักน้อยลงเลยนะคะเค้าอาจจะไม่ดีบ้างในบางเรื่องเค้าขอโทษนะคะแต่ถึงยังไงเค้าไม่เยตั่งใจให้หนูเสียใจเลยนะตั่งใจรักมากๆตั่งใจดูแลมากๆแต่ก็อาจจะมีบ้างที่เค้ายังทำได้ไม่ดีพอเค้าขอโทษจริงๆนะ
+                        เค้าอยากขอบคุณหนูมากๆที่เข้ามาในชีวิตเค้าเค้ารักหนูมากจริงๆจะคอยดูแลและรักษาให้หนูอยู่ข้างเข้าตลอดไปเลยนะรักหนูมากนะคะ
+                        1 ปี 3 เดือนเเล้ว อยู่ด้วยกันอีกไปตลอดเลยนะ จุ้บมั้วววว</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="java.js"></script>
+</body>
+
+</html>
